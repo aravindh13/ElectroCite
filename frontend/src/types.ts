@@ -99,3 +99,14 @@ export interface Turn {
   response?: ChatResponse
   error?: string
 }
+
+export interface DocumentList {
+  documents: {
+    document_id: string
+    title: string
+    document_type: 'textbook' | 'reference' | 'lecture_notes' | 'lab_manual' | 'datasheet'
+    uploaded: boolean
+    searchable: boolean
+  }[]
+  job: { state: 'idle' | 'indexing' | 'error'; title: string; detail: string }
+}

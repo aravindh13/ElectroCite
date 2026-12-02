@@ -1,9 +1,10 @@
 import { Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { learning } from './api'
+import { FlipCard } from './FlipCard'
 import type { Card, Selection } from './types'
 import {
-  BUTTON, CountSelect, Empty, ErrorBox, INPUT, Loading, Markdown, PANEL, PLAIN, Source, TopicFields,
+  BUTTON, CountSelect, Empty, ErrorBox, INPUT, Loading, PANEL, PLAIN, TopicFields,
   chosen, clean, useAction, useLoad,
 } from './ui'
 
@@ -38,6 +39,33 @@ function CardForm({ card, onSave, onCancel, busy }: {
         <button type="button" className={PLAIN} onClick={onCancel}>Cancel</button>
       </div>
     </form>
+  )
+}
+
+function CardTile({ card, onEdit, onDelete, busy }: {
+  card: Card
+  onEdit: () => void
+  onDelete: () => void
+  busy: boolean
+}) {
+  const [flipped, setFlipped] = useState(false)
+  return (
+    <article className="flex flex-col justify-between gap-1">
+      <FlipCard card={card} flipped={flipped} onFlip={() => setFlipped(!flipped)} />
+      <div className="flex items-start gap-2">
+        <p className="min-w-0 flex-1 text-xs text-slate-500">
+          {ORIGIN[card.origin]} · {card.category} · {card.difficulty} ·{' '}
+          {card.new ? 'new' : `next review ${new Date(card.due).toLocaleString()}`}
+          {card.mastered && ' · mastered'}
+        </p>
+        <button aria-label="Edit card" className={PLAIN} onClick={onEdit}>
+          <Pencil className="size-4" aria-hidden />
+        </button>
+        <button aria-label="Delete card" className={PLAIN} disabled={busy} onClick={onDelete}>
+          <Trash2 className="size-4" aria-hidden />
+        </button>
+      </div>
+    </article>
   )
 }
 
@@ -115,30 +143,15 @@ export function Flashcards() {
         [...groups].map(([name, list]) => (
           <section key={name} className="space-y-2">
             <h3 className="text-sm font-medium text-slate-600">{name}</h3>
-            {list.map((c) =>
-              editing === c.id ? (
-                <CardForm key={c.id} card={c} busy={action.busy} onSave={save} onCancel={() => setEditing(undefined)} />
-              ) : (
-                <article key={c.id} className={`${PANEL} space-y-2`}>
-                  <div className="flex items-start gap-2">
-                    <div className="min-w-0 flex-1 font-medium"><Markdown>{c.front}</Markdown></div>
-                    <button aria-label="Edit card" className={PLAIN} onClick={() => setEditing(c.id)}>
-                      <Pencil className="size-4" aria-hidden />
-                    </button>
-                    <button aria-label="Delete card" className={PLAIN} disabled={action.busy} onClick={() => remove(c)}>
-                      <Trash2 className="size-4" aria-hidden />
-                    </button>
-                  </div>
-                  <Markdown>{c.back}</Markdown>
-                  {c.ref && <Source source={c.ref} />}
-                  <p className="text-xs text-slate-500">
-                    {ORIGIN[c.origin]} · {c.category} · {c.difficulty} ·{' '}
-                    {c.new ? 'new' : `next review ${new Date(c.due).toLocaleString()}`}
-                    {c.mastered && ' · mastered'}
-                  </p>
-                </article>
-              ),
-            )}
+            <div className="grid gap-4 sm:grid-cols-2">
+              {list.map((c) =>
+                editing === c.id ? (
+                  <CardForm key={c.id} card={c} busy={action.busy} onSave={save} onCancel={() => setEditing(undefined)} />
+                ) : (
+                  <CardTile key={c.id} card={c} busy={action.busy} onEdit={() => setEditing(c.id)} onDelete={() => remove(c)} />
+                ),
+              )}
+            </div>
           </section>
         ))
       )}

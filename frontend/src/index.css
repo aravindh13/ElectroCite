@@ -1,5 +1,35 @@
 @import 'tailwindcss';
 
+/* Flashcards: both faces share one grid cell, so the card is as tall as the longer side. */
+.flip {
+  perspective: 1200px;
+}
+.flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  grid-area: 1 / 1;
+  min-height: 14rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  box-shadow: 0 8px 20px rgb(15 23 42 / 0.12);
+  backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transition: none;
+  }
+}
+
 /* Markdown answers: restore the typography Tailwind's reset removes. */
 .answer > * + * {
   margin-top: 0.75rem;

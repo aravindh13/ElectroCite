@@ -325,11 +325,12 @@ class Retriever:
         self.search("warm up", 1, mode="hybrid")
 
 
-def load_retriever(settings) -> Retriever:
+def load_retriever(settings, like: Retriever | None = None) -> Retriever:
+    """like: an existing retriever whose loaded models are reused after a rebuild."""
     return Retriever(
         settings.data_path,
-        Embedder(settings.embed_model),
-        Reranker(settings.rerank_model, settings.rerank_max_length),
+        like.embedder if like else Embedder(settings.embed_model),
+        like.reranker if like else Reranker(settings.rerank_model, settings.rerank_max_length),
         mode=settings.retrieval_mode,
         retrieve_n=settings.retrieve_n,
         rrf_k=settings.rrf_k,

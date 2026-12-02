@@ -385,6 +385,12 @@ anonymous token (`X-Learner-ID`), so clearing browser storage loses progress. Ru
 Phase 6 is not complete: real answers from the local model are not yet verified. Measurements,
 limitations and remaining work: [docs/FUTURE_PLAN.md](docs/FUTURE_PLAN.md).
 
+## Uploading documents
+
+The **Documents** page adds a PDF (up to 100 MB, with selectable text) to the index and removes
+uploaded ones. Files stay in `<SOURCE_DIR>/uploads/`, which is git-ignored. Indexing a large book
+can take many minutes and cannot yet be cancelled from the page.
+
 ## Tests
 
 ```powershell

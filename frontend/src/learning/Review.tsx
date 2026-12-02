@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { learning } from './api'
+import { FlipCard } from './FlipCard'
 import type { Rating } from './types'
-import { BUTTON, Empty, ErrorBox, Loading, Markdown, PANEL, PLAIN, Source, useAction, useLoad } from './ui'
+import { Empty, ErrorBox, Loading, PLAIN, useAction, useLoad } from './ui'
 
 const RATINGS: [Rating, string][] = [
   ['again', 'Again — forgot'],
@@ -53,24 +54,17 @@ export function Review() {
     <div className="space-y-3">
       <p className="text-sm text-slate-600">{due.data.length} card(s) due</p>
       {note}
-      <article className={`${PANEL} space-y-3`}>
-        <div className="text-lg font-medium"><Markdown>{card.front}</Markdown></div>
-        {revealed ? (
-          <>
-            <div className="border-t border-slate-100 pt-3"><Markdown>{card.back}</Markdown></div>
-            {card.ref && <Source source={card.ref} />}
-            <div className="flex flex-wrap gap-2">
-              {RATINGS.map(([rating, label]) => (
-                <button key={rating} className={PLAIN} disabled={action.busy} onClick={() => rate(rating)}>
-                  {label}
-                </button>
-              ))}
-            </div>
-          </>
-        ) : (
-          <button className={BUTTON} onClick={() => setRevealed(true)}>Show answer</button>
-        )}
-      </article>
+      {/* keyed by card, so the next card appears front up without turning past its answer */}
+      <FlipCard key={card.id} card={card} flipped={revealed} onFlip={() => setRevealed(!revealed)} />
+      {revealed && (
+        <div className="flex flex-wrap gap-2">
+          {RATINGS.map(([rating, label]) => (
+            <button key={rating} className={PLAIN} disabled={action.busy} onClick={() => rate(rating)}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       {action.error && <ErrorBox message={action.error} />}
     </div>
   )

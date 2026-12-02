@@ -106,7 +106,8 @@ def build(
 ) -> dict:
     """Bring the index up to date with the enabled documents. Raises without touching the
     existing index if any document fails."""
-    registry = load_registry(settings.registry_path) if registry is None else registry
+    if registry is None:
+        registry = load_registry(settings.registry_path, settings.uploads_path)
     docs = [d for d in registry if d.enabled]
     if only and only not in {d.document_id for d in docs}:
         raise ValueError(f"{only} is not an enabled document in the registry")

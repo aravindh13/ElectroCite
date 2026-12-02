@@ -12,6 +12,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.config import settings
+from app.documents import Job
+from app.documents import router as documents
 from app.learning.api import router as learning
 from app.llm import LLMError, generate_json
 from app.llm import ready as llm_ready
@@ -33,7 +35,7 @@ async def lifespan(app: FastAPI):
             retriever.manifest,
             settings.sources_path,
             settings.embed_model,
-            load_registry(settings.registry_path),
+            load_registry(settings.registry_path, settings.uploads_path),
         )
         if app.state.index_stale:
             log.warning("Index is out of date. Run: python -m app.ingest.build")
@@ -58,7 +60,9 @@ app.state.cache = LRU(256)  # validated answers and solutions
 app.state.conversations = LRU(512)  # conversation_id -> its topic question; no answers kept
 app.state.learning_db = settings.learning_path
 app.state.generations = {}  # learner -> recent generation times, for the rate limit
+app.state.job = Job()  # the upload being indexed, if any
 app.include_router(learning)
+app.include_router(documents)
 
 
 @app.middleware("http")

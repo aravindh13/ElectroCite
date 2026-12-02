@@ -1,4 +1,4 @@
-import type { ChatResponse, Health, Language } from './types'
+import type { ChatResponse, DocumentList, Health, Language } from './types'
 
 export const UNREACHABLE = 'Cannot reach the backend. Check that it is running on port 8000.'
 
@@ -22,3 +22,15 @@ export const chat = (question: string, conversationId: string | null, language: 
   })
 
 export const health = () => request<Health>('/health')
+
+export const listDocuments = () => request<DocumentList>('/documents')
+
+export const uploadDocument = (file: File, title: string, type: string) =>
+  request<DocumentList>(`/documents?${new URLSearchParams({ title, document_type: type })}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/pdf' },
+    body: file,
+  })
+
+export const removeDocument = (id: string) =>
+  request<DocumentList>(`/documents/${encodeURIComponent(id)}`, { method: 'DELETE' })

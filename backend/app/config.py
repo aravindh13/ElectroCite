@@ -49,6 +49,10 @@ class Settings(BaseSettings):
         return ROOT / self.source_dir  # an absolute source_dir wins
 
     @property
+    def uploads_path(self) -> Path:
+        return self.sources_path / "uploads" / "uploads.json"  # documents added in the browser
+
+    @property
     def learning_path(self) -> Path:
         return ROOT / self.learning_db
 

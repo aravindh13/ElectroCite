@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { chat } from './api'
 import { ChatWorkspace } from './components/ChatWorkspace'
+import { DocumentsView } from './components/DocumentsView'
 import { Header, type View } from './components/Header'
 import { SourcesPanel } from './components/SourcesPanel'
 import { LearnView, type Tab } from './learning/LearnView'
@@ -61,6 +62,11 @@ export default function App() {
       {learn && (
         <div className="flex min-h-0 flex-1" style={view !== 'learn' ? { display: 'none' } : undefined}>
           <LearnView start={learn} />
+        </div>
+      )}
+      {view === 'documents' && (
+        <div className="flex min-h-0 flex-1">
+          <DocumentsView />
         </div>
       )}
       <div className="flex min-h-0 flex-1" style={view !== 'chat' ? { display: 'none' } : undefined}>

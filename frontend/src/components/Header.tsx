@@ -13,7 +13,7 @@ function describe(state: Health | null | undefined, busy: boolean): [string, str
   return ['bg-emerald-500', 'Ready']
 }
 
-export type View = 'chat' | 'learn'
+export type View = 'chat' | 'learn' | 'documents'
 
 interface Props {
   busy: boolean
@@ -43,7 +43,7 @@ export function Header({ busy, view, onView, onNewChat }: Props) {
         {label}
       </p>
       <nav className="flex items-center gap-1">
-        {(['chat', 'learn'] as const).map((v) => (
+        {(['chat', 'learn', 'documents'] as const).map((v) => (
           <button
             key={v}
             onClick={() => onView(v)}

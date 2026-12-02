@@ -36,8 +36,11 @@ class Document(BaseModel):
         return self
 
 
-def load_registry(path: Path) -> list[Document]:
-    docs = [Document.model_validate(d) for d in json.loads(path.read_text(encoding="utf-8"))]
+def load_registry(path: Path, uploads: Path | None = None) -> list[Document]:
+    entries = json.loads(path.read_text(encoding="utf-8"))
+    if uploads and uploads.exists():
+        entries += json.loads(uploads.read_text(encoding="utf-8"))
+    docs = [Document.model_validate(d) for d in entries]
     for key in ("document_id", "filename"):
         values = [getattr(d, key) for d in docs]
         if dupes := {v for v in values if values.count(v) > 1}:
