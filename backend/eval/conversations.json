@@ -1,0 +1,10 @@
+[
+  {"id": "f01", "first": "Explain Ohm's law", "follow_up": "Give an example of it", "document": "DC Electrical Circuit Analysis", "pages": [78, 79]},
+  {"id": "f02", "first": "What is the voltage divider rule?", "follow_up": "When is it used?", "document": "DC Electrical Circuit Analysis", "pages": [82, 83]},
+  {"id": "f03", "first": "How does a PN junction behave under forward bias?", "follow_up": "Why does that happen?", "document": "Semiconductor Devices: Theory and Application", "pages": [31, 32]},
+  {"id": "f04", "first": "State Kirchhoff's current law", "follow_up": "Explain it with an example", "document": "DC Electrical Circuit Analysis", "pages": [115, 116]},
+  {"id": "f05", "first": "What load resistance gives maximum power transfer?", "follow_up": "Explain it in more detail", "document": "DC Electrical Circuit Analysis", "pages": [188, 189]},
+  {"id": "f06", "first": "Why are Zener diodes operated in reverse bias?", "follow_up": "Explain how that works", "document": "Semiconductor Devices: Theory and Application", "pages": [47, 48]},
+  {"id": "f07", "first": "What is the barrier potential of a silicon diode?", "follow_up": "Does it change with temperature?", "document": "Semiconductor Devices: Theory and Application", "pages": [32]},
+  {"id": "f08", "first": "How does a bridge rectifier differ from a center-tapped full-wave rectifier?", "follow_up": "Explain them in more detail", "document": "Semiconductor Devices: Theory and Application", "pages": [73, 74]}
+]

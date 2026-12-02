@@ -1,0 +1,38 @@
+[project]
+name = "electronics-book-assistant"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "uvicorn",
+  "pydantic>=2",
+  "pydantic-settings",
+  "pymupdf",
+  "sentence-transformers",
+  "torch",
+  "faiss-cpu",
+  "numpy",
+  "google-genai",
+  "openai",
+  "anthropic>=2,<3",
+  "sympy>=1.12",
+  "pint>=0.24",
+  "fsrs>=6.3,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "ruff"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["slow: needs the textbooks and the embedding model"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

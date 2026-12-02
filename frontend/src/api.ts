@@ -1,0 +1,24 @@
+import type { ChatResponse, Health } from './types'
+
+export const UNREACHABLE = 'Cannot reach the backend. Check that it is running on port 8000.'
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`/api/v1${path}`, init).catch(() => {
+    throw new Error(UNREACHABLE)
+  })
+  const body = await res.json().catch(() => null)
+  if (res.ok && body) return body as T
+  const ref = res.headers.get('X-Request-ID')
+  if (typeof body?.detail === 'string') throw new Error(ref ? `${body.detail} (ref ${ref})` : body.detail)
+  if (res.status === 422) throw new Error('Please enter a question of up to 1000 characters.')
+  throw new Error(UNREACHABLE)
+}
+
+export const chat = (question: string, conversationId: string | null) =>
+  request<ChatResponse>('/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question, conversation_id: conversationId }),
+  })
+
+export const health = () => request<Health>('/health')

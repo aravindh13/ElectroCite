@@ -1,0 +1,227 @@
+[
+  {
+    "document_id": "dc_electrical_circuit_analysis",
+    "title": "DC Electrical Circuit Analysis",
+    "author": "James M. Fiore",
+    "filename": "Fiore_DC_Electrical_Circuit_Analysis.pdf",
+    "document_type": "textbook",
+    "enabled": true,
+    "index_version": "1"
+  },
+  {
+    "document_id": "semiconductor_devices",
+    "title": "Semiconductor Devices: Theory and Application",
+    "author": "James M. Fiore",
+    "filename": "Fiore_Semiconductor_Devices.pdf",
+    "document_type": "textbook",
+    "enabled": true,
+    "index_version": "1"
+  },
+  {
+    "document_id": "electronics_reference_pack",
+    "title": "Electronics Reference Pack",
+    "author": "EDIO Labs",
+    "filename": "Electronics_Reference_Pack.pdf",
+    "document_type": "reference",
+    "enabled": false,
+    "index_version": "1"
+  },
+  {
+    "document_id": "ds_2n3904",
+    "title": "2N3904 datasheet (onsemi)",
+    "author": "onsemi",
+    "filename": "datasheets/2N3904.pdf",
+    "document_type": "datasheet",
+    "enabled": true,
+    "index_version": "2",
+    "manufacturer": "onsemi",
+    "source_url": "https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf",
+    "parts": [
+      "2N3903",
+      "2N3904"
+    ]
+  },
+  {
+    "document_id": "ds_2n3906",
+    "title": "2N3906 datasheet (onsemi)",
+    "author": "onsemi",
+    "filename": "datasheets/2N3906.pdf",
+    "document_type": "datasheet",
+    "enabled": true,
+    "index_version": "2",
+    "manufacturer": "onsemi",
+    "source_url": "https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf",
+    "parts": [
+      "2N3906"
+    ]
+  },
+  {
+    "document_id": "ds_2n2222a",
+    "title": "2N2222A datasheet (Central Semiconductor)",
+    "author": "Central Semiconductor",
+    "filename": "datasheets/2N2222A.pdf",
+    "document_type": "datasheet",
+    "enabled": true,
+    "index_version": "2",
+    "manufacturer": "Central Semiconductor",
+    "source_url": "https://my.centralsemi.com/datasheets/2N2221A.PDF",
+    "parts": [
+      "2N2221A",
+      "2N2222A"
+    ]
+  },
+  {
+    "document_id": "ds_p2n2222a",
+    "title": "P2N2222A datasheet (onsemi)",
+    "author": "onsemi",
+    "filename": "datasheets/P2N2222A.pdf",
+    "document_type": "datasheet",
+    "enabled": true,
+    "index_version": "2",
+    "manufacturer": "onsemi",
+    "source_url": "https://www.onsemi.com/pdf/datasheet/p2n2222a-d.pdf",
+    "parts": [
+      "P2N2222A"
+    ]
+  },
+  {
+    "document_id": "ds_bc547",
+    "title": "BC547 datasheet (onsemi)",
+    "author": "onsemi",
+    "filename": "datasheets/BC547.pdf",
+    "document_type": "datasheet",
+    "enabled": true,
+    "index_version": "2",
+    "manufacturer": "onsemi",
+    "source_url": "https://www.onsemi.com/pdf/datasheet/bc546-d.pdf",
+    "parts": [
+      "BC546",
+      "BC546B",
+      "BC547",
+      "BC547A",
+      "BC547C",
+      "BC548",
+      "BC548B",
+      "BC548C"
+    ]
+  },
+  {
+    "document_id": "ds_1n4148",
+    "title": "1N4148 datasheet (onsemi)",
+    "author": "onsemi",
+    "filename": "datasheets/1N4148.pdf",
+    "document_type": "datasheet",
+    "enabled": true,
+    "index_version": "2",
+    "manufacturer": "onsemi",
+    "source_url": "https://www.onsemi.com/pdf/datasheet/1n914-d.pdf",
+    "parts": [
+      "1N4148",
+      "1N4448",
+      "1N914",
+      "1N914B",
+      "1N916",
+      "1N916A",
+      "1N916B"
+    ]
+  },
+  {
+    "document_id": "ds_1n4007",
+    "title": "1N4007 datasheet (onsemi)",
+    "author": "onsemi",
+    "filename": "datasheets/1N4007.pdf",
+    "document_type": "datasheet",
+    "enabled": true,
+    "index_version": "2",
+    "manufacturer": "onsemi",
+    "source_url": "https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf",
+    "parts": [
+      "1N4001",
+      "1N4002",
+      "1N4003",
+      "1N4004",
+      "1N4005",
+      "1N4006",
+      "1N4007"
+    ]
+  },
+  {
+    "document_id": "ds_1n4733a",
+    "title": "1N4733A datasheet (Vishay)",
+    "author": "Vishay",
+    "filename": "datasheets/1N4733A.pdf",
+    "document_type": "datasheet",
+    "enabled": true,
+    "index_version": "2",
+    "manufacturer": "Vishay",
+    "source_url": "https://www.vishay.com/docs/85816/1n4728a.pdf",
+    "parts": [
+      "1N4728A",
+      "1N4729A",
+      "1N4730A",
+      "1N4731A",
+      "1N4732A",
+      "1N4733A",
+      "1N4734A",
+      "1N4735A",
+      "1N4736A",
+      "1N4737A",
+      "1N4738A",
+      "1N4739A",
+      "1N4740A",
+      "1N4741A",
+      "1N4742A",
+      "1N4743A",
+      "1N4744A",
+      "1N4745A",
+      "1N4746A",
+      "1N4747A",
+      "1N4748A",
+      "1N4749A",
+      "1N4750A",
+      "1N4751A",
+      "1N4752A",
+      "1N4753A",
+      "1N4754A",
+      "1N4755A",
+      "1N4756A",
+      "1N4757A",
+      "1N4758A",
+      "1N4759A",
+      "1N4760A",
+      "1N4761A"
+    ]
+  },
+  {
+    "document_id": "ds_2n7000",
+    "title": "2N7000 datasheet (onsemi)",
+    "author": "onsemi",
+    "filename": "datasheets/2N7000.pdf",
+    "document_type": "datasheet",
+    "enabled": true,
+    "index_version": "2",
+    "manufacturer": "onsemi",
+    "source_url": "https://www.onsemi.com/pdf/datasheet/nds7002a-d.pdf",
+    "parts": [
+      "2N7000",
+      "2N7002",
+      "NDS7002A"
+    ]
+  },
+  {
+    "document_id": "ds_lm741",
+    "title": "LM741 datasheet (Texas Instruments)",
+    "author": "Texas Instruments",
+    "filename": "datasheets/LM741.pdf",
+    "document_type": "datasheet",
+    "enabled": true,
+    "index_version": "2",
+    "manufacturer": "Texas Instruments",
+    "source_url": "https://www.ti.com/lit/ds/symlink/lm741.pdf",
+    "parts": [
+      "LM741",
+      "LM741A",
+      "LM741C"
+    ]
+  }
+]

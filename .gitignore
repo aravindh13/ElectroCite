@@ -1,0 +1,19 @@
+# source textbooks (never commit)
+*.pdf
+EDIO_SVCE_Challenge_Complete/
+# generated data
+data/
+# secrets
+.env
+# python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+# node
+node_modules/
+dist/
+# tooling
+.qodo/
+.playwright-mcp/
