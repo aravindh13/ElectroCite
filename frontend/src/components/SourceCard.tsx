@@ -14,6 +14,19 @@ export function SourceCard({ source, active }: { source: Source; active: boolean
         <span className="mr-2 rounded bg-indigo-100 px-1.5 text-indigo-700">{source.id}</span>
         {source.document}
       </p>
+      {source.document_type === 'datasheet' && (
+        <p className="mt-1 text-xs font-medium text-amber-700">
+          Manufacturer datasheet
+          {source.url?.startsWith('https://') && (
+            <>
+              {' · '}
+              <a className="underline" href={source.url} target="_blank" rel="noreferrer">
+                original
+              </a>
+            </>
+          )}
+        </p>
+      )}
       <p className="mt-1 text-slate-600">
         {source.chapter} · {source.section}
       </p>

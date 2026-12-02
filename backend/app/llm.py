@@ -2,7 +2,10 @@
 
 import json
 import re
+import threading
 from functools import lru_cache
+
+import httpx
 
 from app.config import Settings
 
@@ -14,7 +17,7 @@ _ESCAPE = re.compile(r"\\(.)(?=(.{0,4}))", re.DOTALL)
 
 class LLMError(Exception):
     """The provider could not be reached or is not configured. kind is one of
-    not_configured | rate_limited | timeout | unavailable."""
+    not_configured | rate_limited | timeout | unavailable | model_not_loaded."""
 
     def __init__(self, message: str, kind: str = "unavailable"):
         super().__init__(message)
@@ -145,11 +148,105 @@ def _anthropic(settings: Settings, system: str, user: str) -> tuple[str, dict]:
     }
 
 
-PROVIDERS = {"gemini": _gemini, "openai": _openai, "anthropic": _anthropic}
+# one local inference at a time: the machine has memory for a single busy model
+_LOCAL = threading.Lock()
+
+
+def lmstudio_model(settings: Settings) -> str:
+    """The identifier to send, checked against the server first: LM Studio answers a request
+    for an unknown name with whatever model happens to be loaded."""
+    base = settings.lmstudio_base_url.rstrip("/")
+    try:
+        response = httpx.get(
+            f"{base.removesuffix('/v1')}/api/v0/models",
+            headers={"Authorization": f"Bearer {settings.lmstudio_api_key}"},
+            timeout=5,
+        )
+        response.raise_for_status()
+        models = {
+            m["id"]: m.get("state") for m in response.json()["data"] if m["type"] != "embeddings"
+        }
+    except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
+        raise LLMError(
+            f"LM Studio is not reachable at {base}. Start its local server.", "unavailable"
+        ) from exc
+    wanted = settings.lmstudio_model
+    loaded = [name for name, state in models.items() if state == "loaded"]
+    if wanted and wanted not in models:
+        raise LLMError(
+            f"LM Studio has no model '{wanted}'. It has: {', '.join(models) or 'none'}.",
+            "not_configured",
+        )
+    if wanted and wanted not in loaded:
+        raise LLMError(f"Load '{wanted}' in LM Studio first.", "model_not_loaded")
+    if not wanted and len(loaded) != 1:
+        raise LLMError(
+            "Load one language model in LM Studio, or set LMSTUDIO_MODEL.", "model_not_loaded"
+        )
+    return wanted or loaded[0]
+
+
+@lru_cache(maxsize=4)
+def _lmstudio_client(base: str, key: str, timeout: int):
+    from openai import OpenAI
+
+    # no retry: repeating a request that already ran for minutes only doubles the wait
+    return OpenAI(base_url=base, api_key=key, timeout=timeout, max_retries=0)
+
+
+def _lmstudio(settings: Settings, system: str, user: str) -> tuple[str, dict]:
+    model = lmstudio_model(settings)
+    client = _lmstudio_client(
+        settings.lmstudio_base_url, settings.lmstudio_api_key, settings.lmstudio_timeout_s
+    )
+    from openai import APIStatusError
+
+    with _LOCAL:
+        try:
+            response = client.chat.completions.create(
+                model=model,
+                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+                # LM Studio has no "json_object" mode; an open object schema does the same
+                response_format={
+                    "type": "json_schema",
+                    "json_schema": {"name": "reply", "schema": {"type": "object"}},
+                },
+                temperature=0.2,
+                max_tokens=settings.lmstudio_max_tokens,
+            )
+        except APIStatusError as exc:  # e.g. "Channel Error": the engine died mid-reply
+            reason = str(exc.body)[:160].replace(settings.lmstudio_api_key or "lm-studio", "***")
+            raise LLMError(
+                f"LM Studio could not complete the reply: {reason}. If memory is low, close "
+                "other programs or reload the model."
+            ) from exc
+    usage, choice = response.usage, response.choices[0]
+    if getattr(choice, "finish_reason", None) == "length":  # asking again would cut it again
+        raise LLMError("The local model's reply was cut off. Raise LMSTUDIO_MAX_TOKENS.")
+    return FENCE.sub("", choice.message.content or ""), {
+        "input_tokens": usage.prompt_tokens if usage else None,
+        "output_tokens": usage.completion_tokens if usage else None,
+    }
+
+
+PROVIDERS = {
+    "gemini": _gemini, "openai": _openai, "anthropic": _anthropic, "lmstudio": _lmstudio,
+}
+
+
+def ready(settings: Settings) -> bool:
+    """For the health check: configured, and for the local server also up with its model."""
+    if settings.llm_provider != "lmstudio":
+        return bool(api_key(settings))
+    try:
+        lmstudio_model(settings)
+    except LLMError:
+        return False
+    return True
 
 
 def model_name(settings: Settings) -> str:
-    return getattr(settings, f"{settings.llm_provider}_model")
+    return getattr(settings, f"{settings.llm_provider}_model") or "loaded model"
 
 
 def generate_json(settings: Settings, system: str, user: str) -> tuple[dict, dict]:
@@ -163,6 +260,8 @@ def generate_json(settings: Settings, system: str, user: str) -> tuple[dict, dic
     call = PROVIDERS[settings.llm_provider]
     try:
         text, usage = call(settings, system, user)
+    except LLMError:
+        raise
     except Exception as exc:
         kind = error_kind(exc)
         raise LLMError(

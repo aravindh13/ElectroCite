@@ -13,7 +13,8 @@ from fastapi.responses import JSONResponse
 
 from app.config import settings
 from app.learning.api import router as learning
-from app.llm import LLMError, api_key, generate_json
+from app.llm import LLMError, generate_json
+from app.llm import ready as llm_ready
 from app.pipeline import run_chat, run_solve
 from app.registry import load_registry
 from app.retrieval import LRU, RetrievalError, is_stale, load_retriever
@@ -91,7 +92,7 @@ def health(request: Request):
         documents=list(retriever.manifest.get("titles", {}).values()) if retriever else [],
         retrieval_mode=retriever.mode if retriever else settings.retrieval_mode,
         llm_provider=settings.llm_provider,
-        llm_configured=bool(api_key(settings)),
+        llm_configured=llm_ready(settings),
     )
 
 

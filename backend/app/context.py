@@ -49,7 +49,8 @@ LANGUAGE_LINES = {
 
 def find_parts(text: str) -> list[str]:
     """Part numbers in the order written, upper-cased, once each."""
-    return list(dict.fromkeys(m[0].upper().replace("µ", "U") for m in PART.finditer(text)))
+    found = (m[0].replace("µ", "U").upper() for m in PART.finditer(text))
+    return list(dict.fromkeys(found))
 
 
 def detect_language(question: str, requested: str = "auto") -> str:

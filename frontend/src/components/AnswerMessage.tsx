@@ -2,14 +2,15 @@ import ReactMarkdown from 'react-markdown'
 import rehypeKatex from 'rehype-katex'
 import remarkMath from 'remark-math'
 import type { ChatResponse, EvidenceStatus } from '../types'
+import { ComponentCard } from './ComponentCard'
 import { pageLabel } from './SourceCard'
 import { SolutionCard } from './SolutionCard'
 import { SourceList } from './SourcesPanel'
 
 const BADGE: Record<EvidenceStatus, [string, string]> = {
-  sufficient: ['bg-emerald-100 text-emerald-800', 'Supported by textbook evidence'],
+  sufficient: ['bg-emerald-100 text-emerald-800', 'Supported by cited evidence'],
   partial: ['bg-amber-100 text-amber-800', 'Partially supported'],
-  insufficient: ['bg-slate-200 text-slate-700', 'Not established from the textbooks'],
+  insufficient: ['bg-slate-200 text-slate-700', 'Not established from the sources'],
 }
 
 interface Props {
@@ -59,6 +60,7 @@ export function AnswerMessage({ response, activeId, onCite, onPractise }: Props)
           {markdown}
         </ReactMarkdown>
       </div>
+      {response.component && <ComponentCard card={response.component} onCite={onCite} />}
       {/* A refusal is already the answer text; only a mixed question repeats it in the card. */}
       {solution && (solution.status === 'success' || solution.message !== response.answer) && (
         <SolutionCard solution={solution} />

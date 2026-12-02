@@ -1,4 +1,4 @@
-import type { ChatResponse, Health } from './types'
+import type { ChatResponse, Health, Language } from './types'
 
 export const UNREACHABLE = 'Cannot reach the backend. Check that it is running on port 8000.'
 
@@ -14,11 +14,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   throw new Error(UNREACHABLE)
 }
 
-export const chat = (question: string, conversationId: string | null) =>
+export const chat = (question: string, conversationId: string | null, language: Language = 'auto') =>
   request<ChatResponse>('/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ question, conversation_id: conversationId }),
+    body: JSON.stringify({ question, conversation_id: conversationId, language }),
   })
 
 export const health = () => request<Health>('/health')

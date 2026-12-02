@@ -9,13 +9,18 @@ ROOT = Path(__file__).resolve().parents[2]
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
 
-    llm_provider: Literal["gemini", "openai", "anthropic"] = "gemini"
+    llm_provider: Literal["gemini", "openai", "anthropic", "lmstudio"] = "gemini"
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.5-flash"
     openai_api_key: str = ""
     openai_model: str = "gpt-4o-mini"
     anthropic_api_key: str = ""
     anthropic_model: str = "claude-haiku-5-5"  # or claude-sonnet-5-5
+    lmstudio_base_url: str = "http://localhost:1234/v1"
+    lmstudio_api_key: str = "lm-studio"  # LM Studio ignores it unless authentication is on
+    lmstudio_model: str = ""  # empty = the one language model LM Studio has loaded
+    lmstudio_timeout_s: int = 600  # a 14B model on a laptop writes a few tokens a second
+    lmstudio_max_tokens: int = 1400  # about 5 minutes; browsers give up on longer requests
 
     registry_file: Path = Path("sources.json")
     source_dir: Path = Path("EDIO_SVCE_Challenge_Complete")

@@ -5,11 +5,12 @@ import { Header, type View } from './components/Header'
 import { SourcesPanel } from './components/SourcesPanel'
 import { LearnView, type Tab } from './learning/LearnView'
 import type { Seed } from './learning/Practice'
-import type { Turn } from './types'
+import type { Language, Turn } from './types'
 
 export default function App() {
   const [turns, setTurns] = useState<Turn[]>([])
   const [busy, setBusy] = useState(false)
+  const [language, setLanguage] = useState<Language>('auto')
   const [selected, setSelected] = useState<{ turnId: number; sourceId?: string }>()
   const conversationId = useRef<string | null>(null)
   const nextId = useRef(1)
@@ -35,7 +36,7 @@ export default function App() {
     setTurns((all) => [...all, { id, question }])
     setBusy(true)
     try {
-      const response = await chat(question, conversationId.current)
+      const response = await chat(question, conversationId.current, language)
       conversationId.current = response.conversation_id
       update({ response })
       setSelected({ turnId: id })
@@ -68,6 +69,8 @@ export default function App() {
           busy={busy}
           activeId={selected?.sourceId}
           onAsk={ask}
+          language={language}
+          onLanguage={setLanguage}
           onCite={(turnId, sourceId) => setSelected({ turnId, sourceId })}
           onPractise={practise}
         />

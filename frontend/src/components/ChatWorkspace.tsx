@@ -1,6 +1,6 @@
 import { LoaderCircle, TriangleAlert } from 'lucide-react'
 import { useEffect, useRef } from 'react'
-import type { Turn } from '../types'
+import type { Language, Turn } from '../types'
 import { AnswerMessage } from './AnswerMessage'
 import { ChatInput } from './ChatInput'
 
@@ -8,7 +8,8 @@ const SUGGESTIONS = [
   "Explain Ohm's law",
   'What is the voltage divider rule?',
   'How does a PN junction behave under forward bias?',
-  'How does a bridge rectifier work?',
+  'Explain 2N3904',
+  "Explain Ohm's law in Tamil",
   'Calculate the current through a 10 ohm resistor connected to a 20V supply.',
   'A 12 V source drives 100 Ω and 2.2 kΩ in series. Calculate the current.',
 ]
@@ -18,11 +19,13 @@ interface Props {
   busy: boolean
   activeId?: string
   onAsk: (question: string) => void
+  language: Language
+  onLanguage: (language: Language) => void
   onCite: (turnId: number, sourceId?: string) => void
   onPractise: (question: string) => void
 }
 
-export function ChatWorkspace({ turns, busy, activeId, onAsk, onCite, onPractise }: Props) {
+export function ChatWorkspace({ turns, busy, activeId, onAsk, language, onLanguage, onCite, onPractise }: Props) {
   const end = useRef<HTMLDivElement>(null)
   // Braces matter: newer browsers return a Promise from scrollIntoView, which React rejects as a cleanup.
   useEffect(() => {
@@ -85,7 +88,7 @@ export function ChatWorkspace({ turns, busy, activeId, onAsk, onCite, onPractise
               ) : (
                 <p role="status" className="flex items-center gap-2 p-3 text-sm text-slate-500">
                   <LoaderCircle className="size-4 animate-spin" aria-hidden />
-                  Searching the textbooks and writing an answer…
+                  Searching the sources and writing an answer… A local model can take a few minutes.
                 </p>
               )}
             </section>
@@ -93,7 +96,7 @@ export function ChatWorkspace({ turns, busy, activeId, onAsk, onCite, onPractise
           <div ref={end} />
         </div>
       </div>
-      <ChatInput busy={busy} onSubmit={onAsk} />
+      <ChatInput busy={busy} onSubmit={onAsk} language={language} onLanguage={onLanguage} />
     </main>
   )
 }

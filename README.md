@@ -362,6 +362,29 @@ anonymous token (`X-Learner-ID`), so clearing browser storage loses progress. Ru
 `python -m eval.learning` measures generation with the real model. Results and limits:
 [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md).
 
+## Phase 6: Components, datasheets, English/Tamil and a local model
+
+- Component questions ("Explain 2N3904", "Explain a Zener diode") return a card: each field is
+  cited or marked unavailable, and a figure is shown only if it is found, with its unit, in the
+  cited passage.
+- Ten manufacturer datasheets are registered in `sources.json`. The PDFs are not in this
+  repository: download each from its `source_url` into `<SOURCE_DIR>/datasheets/`, then run
+  `python -m app.ingest.build`.
+- Answers in English, Tamil or both (selector beside the question box, or "in Tamil").
+- A local model through LM Studio. Start LM Studio's server, load a model, then set in `.env`:
+
+  ```env
+  LLM_PROVIDER=lmstudio
+  LMSTUDIO_BASE_URL=http://localhost:1234/v1
+  LMSTUDIO_API_KEY=lm-studio
+  LMSTUDIO_MODEL=qwen/qwen2.5-coder-14b
+  ```
+
+  To go back to Gemini set `LLM_PROVIDER=gemini`. Restart the backend after either change.
+
+Phase 6 is not complete: real answers from the local model are not yet verified. Measurements,
+limitations and remaining work: [docs/FUTURE_PLAN.md](docs/FUTURE_PLAN.md).
+
 ## Tests
 
 ```powershell

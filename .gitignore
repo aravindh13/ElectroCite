@@ -5,6 +5,14 @@ EDIO_SVCE_Challenge_Complete/
 data/
 # secrets
 .env
+.env.*
+!.env.example
+# logs
+*.log
+# editor and assistant files
+.vscode/
+.claude/
+graphify-out/
 # python
 __pycache__/
 *.egg-info/

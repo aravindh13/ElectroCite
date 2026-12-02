@@ -10,6 +10,29 @@ export interface Source {
   page_end: number
   excerpt: string
   score: number
+  document_type?: 'textbook' | 'datasheet'
+  url?: string | null
+}
+
+export type Language = 'auto' | 'en' | 'ta' | 'both'
+
+export interface Spec {
+  part: string
+  parameter: string
+  value: string
+  unit: string
+  conditions: string
+  rating: 'absolute_maximum' | 'electrical_characteristic' | 'recommended' | 'unconfirmed'
+  citation: string
+  conflict: boolean
+}
+
+export interface ComponentCard {
+  parts: string[]
+  missing_parts: string[]
+  fields: Record<string, { text: string; citations: string[] } | null>
+  specs: Spec[]
+  rejected_specs: number
 }
 
 export interface Quantity {
@@ -55,6 +78,7 @@ export interface ChatResponse {
   request_id?: string | null
   task?: 'definition' | 'explanation' | 'comparison' | 'formula' | 'numerical' | 'mixed' | 'ambiguous' | null
   follow_up_of?: string | null // the earlier question used to resolve "it"/"its"
+  component?: ComponentCard | null
 }
 
 export interface Health {

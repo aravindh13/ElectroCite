@@ -1,7 +1,15 @@
 import { SendHorizontal } from 'lucide-react'
 import { useState } from 'react'
+import type { Language } from '../types'
 
-export function ChatInput({ busy, onSubmit }: { busy: boolean; onSubmit: (q: string) => void }) {
+interface Props {
+  busy: boolean
+  onSubmit: (q: string) => void
+  language: Language
+  onLanguage: (language: Language) => void
+}
+
+export function ChatInput({ busy, onSubmit, language, onLanguage }: Props) {
   const [text, setText] = useState('')
 
   function submit() {
@@ -34,6 +42,17 @@ export function ChatInput({ busy, onSubmit }: { busy: boolean; onSubmit: (q: str
           }
         }}
       />
+      <select
+        aria-label="Answer language"
+        value={language}
+        onChange={(e) => onLanguage(e.target.value as Language)}
+        className="self-end rounded-md border border-slate-300 bg-white px-2 py-2 text-sm"
+      >
+        <option value="auto">Auto</option>
+        <option value="en">English</option>
+        <option value="ta">தமிழ்</option>
+        <option value="both">Both</option>
+      </select>
       <button
         type="submit"
         disabled={busy || !text.trim()}
